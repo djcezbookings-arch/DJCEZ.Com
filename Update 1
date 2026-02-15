@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DJ Cez | Bookings</title>
+  <meta name="description" content="Book DJ Cez for clubs, parties, weddings, and events in NJ & beyond. Request a quote and check availability." />
+  <meta name="theme-color" content="#111111" />
+
+  <!-- Simple, modern styling (no libraries needed) -->
+  <style>
+    :root{
+      --bg:#0b0b0e;
+      --card:#12121a;
+      --text:#f4f4f7;
+      --muted:#b8b8c7;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c5cff;
+      --accent2:#23d5ab;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% -10%, rgba(124,92,255,.28), transparent 60%),
+                  radial-gradient(900px 600px at 110% 0%, rgba(35,213,171,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:22px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,11,14,.55);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo{
+      width:34px;height:34px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow: 0 8px 26px rgba(124,92,255,.25);
+    }
+    .navlinks{display:flex;gap:14px;flex-wrap:wrap}
+    .navlinks a{
+      padding:10px 12px;border-radius:12px;color:var(--muted);
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.04)}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 16px;border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      box-shadow:none;
+      cursor:pointer;
+      transition:.18s ease;
+      font-weight:700;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.06)}
+    .btn-primary{
+      border-color:transparent;
+      background: linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#071018;
+      box-shadow: 0 14px 35px rgba(124,92,255,.22);
+    }
+    .btn-primary:hover{filter:brightness(1.02)}
+    .hero{
+      padding:34px 0 22px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+    }
+    .panel{
+      background:rgba(18,18,26,.72);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size: clamp(32px, 4vw, 56px);
+      letter-spacing:-.8px;
+      line-height:1.05;
+    }
+    .subtitle{color:var(--muted);font-size:16px;max-width:60ch}
+    .tagrow{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+    .tag{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:650;
+    }
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin:14px 0 22px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:rgba(18,18,26,.55);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      min-height: 120px;
+    }
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .section{padding:8px 0 22px}
+    .section h2{
+      margin:0 0 10px;
+      font-size:24px;
+      letter-spacing:-.3px;
+    }
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .two{grid-template-columns:1fr} }
+    .list{
+      margin:0; padding-left:18px;
+      color:var(--muted);
+    }
+    .list li{margin:8px 0}
+    .footer{
+      padding:22px 0 40px;
+      color:var(--muted);
+      border-top:1px solid var(--line);
+      margin-top:18px;
+      font-size:13px;
+    }
+    .note{
+      font-size:13px;color:var(--muted);
+      border:1px dashed rgba(255,255,255,.18);
+      background:rgba(255,255,255,.03);
+      padding:12px;border-radius:14px;margin-top:12px;
+    }
+    .kpi{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:12px
+    }
+    .kpi div{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      padding:10px 12px;border-radius:14px;
+      min-width: 150px;
+    }
+    .kpi b{display:block;color:var(--text);font-size:14px}
+    .kpi span{color:var(--muted);font-size:12px}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>DJ CEZ</div>
+      </div>
+      <div class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#music">Music</a>
+        <a href="#about">About</a>
+        <a href="#book">Book</a>
+      </div>
+      <a class="btn btn-primary" href="#book">Request a Quote</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="panel">
+        <h1>High energy. Clean setup. Real vibes.</h1>
+        <p class="subtitle">
+          DJ Cez is an open-format DJ serving New Jersey & beyond — perfect for club nights, private parties,
+          school events, weddings, and brand activations. Tap below to check availability and request a quote.
+        </p>
+
+        <div class="tagrow">
+          <span class="tag">Hip-Hop</span>
+          <span class="tag">Reggaeton</span>
+          <span class="tag">Bachata</span>
+          <span class="tag">Dembow</span>
+          <span class="tag">Top 40</span>
+          <span class="tag">R&B</span>
+        </div>
+
+        <div class="cta-row">
+          <!-- <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdXZ2cLUOTi9YOKVPKZtnjFxlKQB9cd3RzgTW6-yLZDz3r5Mw/viewform?embedded=true" width="640" height="5221" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe> -->
+          <a class="btn btn-primary" id="bookBtnTop" href="<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdXZ2cLUOTi9YOKVPKZtnjFxlKQB9cd3RzgTW6-yLZDz3r5Mw/viewform?embedded=true" width="640" height="5221" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>" target="_blank" rel="noopener">
+            Request a Quote / Check Availability →
+          </a>
+          <!-- https://www.instagram.com/djcezofficial?igsh=Z2lrMW1lazNucjVu&utm_source=qr -->
+          <a class="btn" href="Yhttps://www.instagram.com/djcezofficial?igsh=Z2lrMW1lazNucjVu&utm_source=qr" target="_blank" rel="noopener">
+            Instagram
+          </a>
+          <!-- Optional: add a mixes link -->
+          <a class="btn" href="YOUR_MIX_LINK_HERE" target="_blank" rel="noopener">
+            Listen to Mixes
+          </a>
+        </div>
+
+        <div class="note">
+          <b>Fast response:</b> Most inquiries answered within 24 hours.
+          <div class="small">Pricing varies by location, hours, event type, and equipment needs.</div>
+        </div>
+
+        <div class="kpi">
+          <div><b>Events</b><span>Clubs • Parties • Weddings</span></div>
+          <div><b>Options</b><span>Sound • Mic • Lighting</span></div>
+          <div><b>Service Area</b><span>NJ + Tri-State</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">Quick Booking</h2>
+        <p class="subtitle" style="margin:0 0 14px;">
+          Prefer a direct request? Use the booking form and I’ll follow up with a quote + next steps.
+        </p>
+
+        <div class="card">
+          <h3>What I’ll ask for</h3>
+          <p>Date, time, location, guest count, vibe, and any sound/lighting needs.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <a class="btn btn-primary" id="bookBtnSide" href="<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdXZ2cLUOTi9YOKVPKZtnjFxlKQB9cd3RzgTW6-yLZDz3r5Mw/viewform?embedded=true" width="640" height="5221" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>" target="_blank" rel="noopener" style="width:100%;">
+          Open Booking Form →
+        </a>
+
+        <p class="small" style="margin:10px 0 0;">Tip: Add this link to your IG bio and business card QR code.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <h2>Services</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Clubs & Bars</h3>
+          <p>Open-format sets that match the room — high energy, smooth transitions, and crowd control.</p>
+        </div>
+        <div class="card">
+          <h3>Private Events</h3>
+          <p>Birthdays, house parties, graduations — customized music, microphone support, and clean setup.</p>
+        </div>
+        <div class="card">
+          <h3>Weddings & Formal</h3>
+          <p>Reception-ready flow, tasteful transitions, and coordination with your timeline (MC optional).</p>
+        </div>
+      </div>
+      <div class="two">
+        <div class="card">
+          <h3>Add-ons (optional)</h3>
+          <ul class="list">
+            <li>Sound system (venue-dependent)</li>
+            <li>Microphone for announcements/speeches</li>
+            <li>Lighting (uplighting / party lights)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>What you get</h3>
+          <ul class="list">
+            <li>Professional setup + arrival buffer</li>
+            <li>Event-specific playlist planning</li>
+            <li>Clear communication before the event</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section class="section" id="music">
+      <h2>Music & Vibe</h2>
+      <div class="two">
+        <div class="card">
+          <h3>Genres</h3>
+          <p class="subtitle" style="margin:0;">
+            Hip-Hop • Reggaeton • Bachata • Dembow • Top 40 • R&B • Throwbacks and more.
+          </p>
+          <div class="note" style="margin-top:12px;">
+            Want clean versions only? No problem — just select it in the form.
+          </div>
+        </div>
+        <div class="card">
+          <h3>How I tailor the set</h3>
+          <ul class="list">
+            <li>Match the crowd and energy level</li>
+            <li>Balance new hits with throwbacks</li>
+            <li>Take must-play requests (and respect do-not-play)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <h2>About DJ Cez</h2>
+      <div class="card">
+        <p style="margin:0;color:var(--muted)">
+          I’m DJ Cez — an open-format DJ focused on energy, professionalism, and making every event feel like a movie.
+          Whether it’s a club night, birthday, or wedding reception, I keep the music tight, the transitions clean,
+          and the vibe exactly where it needs to be.
+        </p>
+        <div class="divider"></div>
+        <p class="small" style="margin:0;">
+          Want to add testimonials later? Easy — we can drop them right into this section.
+        </p>
+      </div>
+    </section>
+
+    <!-- BOOK -->
+    <section class="section" id="book">
+      <h2>Book / Request a Quote</h2>
+      <div class="card">
+        <p class="subtitle" style="margin-top:0;">
+          Click the button below to fill out a quick booking inquiry. I’ll follow up with availability + a quote.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" id="bookBtnBottom" href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">
+            Open Booking Form →
+          </a>
+          <a class="btn" href="mailto:djcezbookings@gmail.com">Email Me</a>
+          <a class="btn" href="tel:732-347-5735">Call/Text</a>
+        </div>
+
+        <div class="note">
+          <b>Pro tip:</b> Put this link into a QR code on your business card so people can book you instantly.
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="year"></span> DJ Cez. All rights reserved.
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
